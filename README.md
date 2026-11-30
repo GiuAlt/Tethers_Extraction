@@ -12,17 +12,17 @@ When an AFM tip retracts from a cell surface, membrane tethers form — thin lip
 .jpk-force files
         │
         ▼
- T_UploadData.py          ← Load raw AFM data, extract approach/retract segments,
+ 01_Dataload.py         ← Load raw AFM data, extract approach/retract segments,
  (data ingestion)            baseline-correct retract curves, compile into DataFrame
         │
         ▼
- T_Baseline.py            ← Additional baseline processing and signal quality filtering
+02_Baseline.py            ← Additional baseline processing and signal quality filtering
         │
         ▼
- T_Quantification1.py     ← Detect tether events, extract force and length per event
+ 03_Tether_Hybrid.py     ← Detect tether events, extract force and length per event
         │
         ▼
- T_ResultsPlotting.py     ← Visualise tether force distributions per condition
+ 04_Visualization.py     ← Visualise tether force distributions per condition
 ```
 
 ---
@@ -31,10 +31,10 @@ When an AFM tip retracts from a cell surface, membrane tethers form — thin lip
 
 | Script | Description |
 |---|---|
-| `T_UploadData.py` | Reads `.jpk-force` files using `jpkfile`. Extracts height and vDeflection signals from approach and retract segments. Converts raw deflection to force (nN) using cantilever spring constant `k`. Applies linear baseline correction to retract curves. Outputs a compiled DataFrame with per-curve metadata (cell type, drug treatment, timepoint, cell number). |
-| `T_Baseline.py` | Secondary baseline correction and pre-processing pass. Ensures signal quality before quantification. |
-| `T_Quantification1.py` | Detects tether rupture events in baseline-corrected retract curves. Extracts peak force (nN) and tether length (µm) per event. Aggregates statistics per cell and condition. |
-| `T_ResultsPlotting.py` | Produces force distribution plots (histograms, box plots) comparing tether forces across experimental conditions and timepoints. |
+| `01_DataLoad.py` | Reads `.jpk-force` files using `jpkfile`. Extracts height and vDeflection signals from approach and retract segments. Converts raw deflection to force (nN) using cantilever spring constant `k`. Applies linear baseline correction to retract curves. Outputs a compiled DataFrame with per-curve metadata (cell type, drug treatment, timepoint, cell number). |
+| `02_Baseline.py` | Secondary baseline correction and pre-processing pass. Ensures signal quality before quantification. |
+| `03_Tether_Hybrid.py` | Detects tether rupture events in baseline-corrected retract curves. Extracts peak force (nN) and tether length (µm) per event. Aggregates statistics per cell and condition. |
+| `04_Visualization.py` | Produces force distribution plots (histograms, box plots) comparing tether forces across experimental conditions and timepoints. |
 
 ---
 
